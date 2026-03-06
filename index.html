@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador JSON GitHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 Visualizador JSON para GitHub</h1>
+            <p>Pega la URL de un archivo JSON de GitHub para visualizarlo</p>
+        </header>
+        
+        <div class="input-section">
+            <div class="url-input-wrapper">
+                <input type="text" 
+                       id="urlInput" 
+                       placeholder="https://api.github.com/repos/usuario/repo/contents/archivo.json"
+                       class="url-input">
+                <button onclick="fetchJson()" class="btn-primary">
+                    🔍 Cargar JSON
+                </button>
+            </div>
+            <div class="examples">
+                <span>Ejemplos:</span>
+                <button onclick="setExample('repo')" class="btn-link">Repositorio</button>
+                <button onclick="setExample('user')" class="btn-link">Usuario</button>
+                <button onclick="setExample('gists')" class="btn-link">Gists</button>
+            </div>
+        </div>
+        
+        <div class="toolbar" id="toolbar" style="display: none;">
+            <button onclick="expandAll()" class="btn-tool">📂 Expandir todo</button>
+            <button onclick="collapseAll()" class="btn-tool">📁 Colapsar todo</button>
+            <button onclick="copyToClipboard()" class="btn-tool">📋 Copiar</button>
+            <button onclick="downloadJson()" class="btn-tool">💾 Descargar</button>
+            <span class="file-info" id="fileInfo"></span>
+        </div>
+        
+        <div class="viewer-container">
+            <div class="line-numbers" id="lineNumbers"></div>
+            <div class="json-viewer" id="jsonViewer"></div>
+        </div>
+        
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
